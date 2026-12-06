@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#050914" />
+    <meta name="description" content="Tech Assist is the intelligent service layer for modern organisations: report, track and resolve technology issues in one place." />
+    <title>Tech Assist | Report • Track • Resolve</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tech Assist | Report • Track • Resolve" />
+    <meta property="og:description" content="The intelligent service layer for modern organisations: report, track and resolve technology issues in one place." />
+    <meta property="og:image" content="assets/logo.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="assets/logo-mark.jpg" type="image/jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#site-main">Skip to content</a>
+    <noscript><p style="padding:2rem;font-family:sans-serif;color:#fff;background:#050914">Tech Assist needs JavaScript enabled to run. Please enable it and reload.</p></noscript>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Public website -->
+    <div id="site" class="hidden">
+      <header class="site-header">
+        <div class="site-header-inner">
+          <a class="site-brand" href="#/"><img src="assets/logo-mark.jpg" alt="" /><span>TECH <b>ASSIST</b></span></a>
+          <nav id="site-nav" class="site-nav" aria-label="Primary"></nav>
+          <div id="site-cta" class="site-cta"></div>
+          <button class="menu-toggle" type="button" data-action="toggle-menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        </div>
+      </header>
+      <main id="site-main" tabindex="-1"></main>
+      <footer id="site-footer" class="site-footer"></footer>
+    </div>
+
+    <!-- Sign in / create account -->
+    <main id="auth" class="auth-shell hidden"></main>
+
+    <!-- Signed-in workspace -->
+    <div id="workspace" class="workspace hidden">
+      <aside class="sidebar">
+        <a class="sidebar-brand" href="#/app/dashboard"><img src="assets/logo-mark.jpg" alt="" /><span>TECH <b>ASSIST</b></span></a>
+        <div class="org-chip"><span class="status-dot"></span><span id="org-name">Your workspace</span></div>
+        <nav id="navigation" aria-label="Workspace"></nav>
+        <div class="sidebar-bottom">
+          <div class="profile-mini">
+            <div class="avatar" id="user-avatar">TA</div>
+            <div><b id="user-name">User</b><small id="user-role">Member</small></div>
+          </div>
+          <a class="nav-link" href="#/">↖ <span>Public website</span></a>
+          <button class="nav-link signout" type="button" data-action="signout">↪ <span>Sign out</span></button>
+        </div>
+      </aside>
+      <section class="main-area">
+        <header class="topbar">
+          <div><span class="eyebrow" id="page-kicker">WORKSPACE</span><h1 id="page-title">Overview</h1></div>
+          <div class="top-actions">
+            <button class="icon-button" type="button" data-action="refresh" title="Refresh data" aria-label="Refresh data">↻</button>
+            <button class="icon-button" type="button" data-action="signout" title="Sign out" aria-label="Sign out">↪</button>
+            <a class="icon-button notification-button" href="#/app/notifications" aria-label="Notifications">♧<i id="notification-count" class="notification-count hidden">0</i></a>
+          </div>
+        </header>
+        <section id="page-content" class="page-content" aria-live="polite"></section>
+      </section>
+    </div>
+
+    <dialog id="ticket-dialog" class="modal">
+      <form id="ticket-form" method="dialog">
+        <div class="modal-head">
+          <div><span class="eyebrow">SERVICE REQUEST</span><h2>Tell us what you need</h2></div>
+          <button class="icon-button" type="button" data-action="close-dialog" aria-label="Close">×</button>
+        </div>
+        <label for="ticket-title">Request title</label>
+        <input id="ticket-title" required minlength="5" maxlength="120" placeholder="e.g. Office Wi-Fi keeps disconnecting" />
+        <div class="form-grid">
+          <div>
+            <label for="ticket-category">Service category</label>
+            <select id="ticket-category" required>
+              <option>IT Support</option><option>Computer Repair</option><option>Phone Repair</option><option>Networking</option>
+              <option>Software</option><option>Cybersecurity</option><option>Web Design</option><option>Graphic Design</option>
+              <option>Digital Marketing</option><option>Online Training</option><option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="ticket-priority">Priority</label>
+            <select id="ticket-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+          </div>
+        </div>
+        <label for="ticket-description">Describe the problem</label>
+        <textarea id="ticket-description" rows="5" minlength="15" required placeholder="What happened? When did it start? What have you tried?"></textarea>
+        <label for="ticket-file">Attachment (optional, max 5 MB)</label>
+        <input id="ticket-file" type="file" accept="image/*,.pdf,.txt,.log,.doc,.docx" />
+        <p id="ticket-message" class="form-message"></p>
+        <div class="modal-actions">
+          <button class="btn secondary" type="button" data-action="close-dialog">Cancel</button>
+          <button class="btn primary" type="submit">Submit request</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="device-dialog" class="modal">
+      <form id="device-form" method="dialog">
+        <div class="modal-head">
+          <div><span class="eyebrow">ASSET</span><h2>Add a device</h2></div>
+          <button class="icon-button" type="button" data-action="close-dialog" aria-label="Close">×</button>
+        </div>
+        <label for="device-name">Device name or asset tag</label>
+        <input id="device-name" required minlength="2" maxlength="80" placeholder="e.g. LT-021 · Sales laptop" />
+        <label for="device-os">Operating system (optional)</label>
+        <input id="device-os" maxlength="60" placeholder="e.g. Windows 11" />
+        <p id="device-message" class="form-message"></p>
+        <div class="modal-actions">
+          <button class="btn secondary" type="button" data-action="close-dialog">Cancel</button>
+          <button class="btn primary" type="submit">Add device</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/content.js"></script>
+    <script src="js/store-supabase.js"></script>
+    <script src="js/site-pages.js"></script>
+    <script src="js/app-pages.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

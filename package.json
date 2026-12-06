@@ -1,0 +1,11 @@
+{
+  "name": "techassist-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tech Assist: public website and support workspace (static site + Supabase).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && npx --yes serve public -l 5500"
+  },
+  "engines": { "node": ">=18" }
+}
